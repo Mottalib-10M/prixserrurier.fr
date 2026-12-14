@@ -1,0 +1,418 @@
+{
+  "_lisezmoi": "Tout ce que le moteur applique vit ici (RECETTE §4). Il n'existe aucun barème officiel du prix d'un serrurier : les prix sont libres. Les fourchettes ci-dessous sont des PRIX PUBLIÉS par des guides de prix, relus sur la page citée le jour indiqué ; le site les présente toujours comme des estimations. Les règles de droit (devis, paiement, rétractation, réparations locatives) viennent de textes officiels. Chaque prix porte sa source (clé de « sources ») et sa date de relevé.",
+  "year": 2026,
+  "retrieved_at": "2026-11-23",
+  "valid_from": "2026-11-23",
+  "valid_to": "2027-05-31",
+  "arrondi_eur": 5,
+  "marge_refus": 0.1,
+  "_marge_refus": "Refusez au-delà de : plus haut prix publié + 10 % (choix éditorial de tolérance), puis mêmes coefficients nuit et Île-de-France que le prix courant.",
+  "interventions": {
+    "claquee_simple": {
+      "label": {
+        "fr": "Ouverture d'une porte simple claquée",
+        "en": "Opening a standard door that slammed shut"
+      },
+      "court": {
+        "fr": "Porte simple claquée",
+        "en": "Standard door, slammed"
+      },
+      "prix": [
+        {
+          "src": "goodassur",
+          "min": 55,
+          "max": 85
+        },
+        {
+          "src": "obat",
+          "min": 70,
+          "max": 90
+        },
+        {
+          "src": "habitatpresto",
+          "min": 90,
+          "max": 150
+        },
+        {
+          "src": "mesdepanneurs",
+          "min": 130,
+          "max": 180
+        }
+      ]
+    },
+    "claquee_blindee": {
+      "label": {
+        "fr": "Ouverture d'une porte blindée claquée",
+        "en": "Opening an armoured door that slammed shut"
+      },
+      "court": {
+        "fr": "Porte blindée claquée",
+        "en": "Armoured door, slammed"
+      },
+      "prix": [
+        {
+          "src": "goodassur",
+          "min": 65,
+          "max": 100
+        },
+        {
+          "src": "obat",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "src": "habitatpresto",
+          "min": 110,
+          "max": 180
+        },
+        {
+          "src": "mesdepanneurs",
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    "fermee_simple": {
+      "label": {
+        "fr": "Ouverture d'une porte simple fermée à clé",
+        "en": "Opening a standard door locked with a key"
+      },
+      "court": {
+        "fr": "Porte simple fermée à clé",
+        "en": "Standard door, locked"
+      },
+      "prix": [
+        {
+          "src": "habitatpresto",
+          "min": 120,
+          "max": 200
+        },
+        {
+          "src": "mesdepanneurs",
+          "min": 150,
+          "max": 200
+        }
+      ]
+    },
+    "fermee_blindee": {
+      "label": {
+        "fr": "Ouverture d'une porte blindée fermée à clé",
+        "en": "Opening an armoured door locked with a key"
+      },
+      "court": {
+        "fr": "Porte blindée fermée à clé",
+        "en": "Armoured door, locked"
+      },
+      "prix": [
+        {
+          "src": "habitatpresto",
+          "min": 150,
+          "max": 260
+        },
+        {
+          "src": "mesdepanneurs",
+          "min": 180,
+          "max": 250
+        }
+      ]
+    },
+    "cylindre": {
+      "label": {
+        "fr": "Remplacement d'un cylindre européen standard, fourniture comprise",
+        "en": "Replacing a standard euro cylinder, part included"
+      },
+      "court": {
+        "fr": "Changement de barillet (la pièce où entre la clé)",
+        "en": "New lock barrel (the part the key goes into)"
+      },
+      "prix": [
+        {
+          "src": "habitatpresto",
+          "min": 90,
+          "max": 180
+        }
+      ]
+    },
+    "serrure_1pt": {
+      "label": {
+        "fr": "Changement de serrure 1 point, fourniture et pose",
+        "en": "New 1-point lock, supplied and fitted"
+      },
+      "court": {
+        "fr": "Serrure simple (1 point)",
+        "en": "Simple lock"
+      },
+      "prix": [
+        {
+          "src": "goodassur",
+          "min": 250,
+          "max": 450
+        },
+        {
+          "src": "mesdepanneursSerrure",
+          "min": 250,
+          "max": 450
+        }
+      ]
+    },
+    "serrure_3pts": {
+      "label": {
+        "fr": "Changement de serrure 3 points, fourniture et pose",
+        "en": "New 3-point lock, supplied and fitted"
+      },
+      "court": {
+        "fr": "Serrure 3 points (ferme en 3 endroits)",
+        "en": "3-point lock (bolts in 3 places)"
+      },
+      "prix": [
+        {
+          "src": "goodassur",
+          "min": 400,
+          "max": 800
+        },
+        {
+          "src": "mesdepanneursSerrure",
+          "min": 400,
+          "max": 800
+        }
+      ]
+    }
+  },
+  "horaires": {
+    "_note": "Hors heures ouvrables (soir, nuit, week-end, jour férié) : majoration courante de 30 % (Groupama), publiée de 20 % à 100 % (goodassur). Prix courant et seuil prennent la même majoration de 30 %.",
+    "majoration_courante": 0.3,
+    "sources": [
+      "groupama",
+      "goodassur"
+    ]
+  },
+  "zones": {
+    "_note": "Insee Première n° 1959 (juillet 2023) : en 2022, les prix à la consommation en région parisienne dépassent de 7 % ceux de la province. Coefficient appliqué aux villes d'Île-de-France ; 1 ailleurs.",
+    "idf": 1.07,
+    "province": 1
+  },
+  "deplacement": {
+    "_note": "Frais de déplacement publiés (habitatpresto, relevé du 2026-11-23) : 30 à 40 € TTC en province, 50 à 60 € TTC en métropole. Souvent inclus dans les forfaits d'ouverture (goodassur).",
+    "province": [
+      30,
+      40
+    ],
+    "metropole": [
+      50,
+      60
+    ]
+  },
+  "references_villes": {
+    "_note": "Moyennes publiées par ville, pour comparaison sur les pages villes (non utilisées dans le calcul).",
+    "paris": {
+      "src": "goodassur",
+      "ouverture_simple": 150,
+      "changement_serrure_mo": 300
+    },
+    "lille": {
+      "src": "goodassur",
+      "ouverture_simple": 90,
+      "changement_serrure_mo": 130
+    },
+    "paris_urgence": {
+      "src": "mesdepanneurs",
+      "min": 180,
+      "max": 300
+    },
+    "lille_urgence": {
+      "src": "mesdepanneurs",
+      "min": 108,
+      "max": 180
+    }
+  },
+  "devis": {
+    "_note": "Mentions et obligations relevées dans la fiche DGCCRF et la page de l'INC sur l'arrêté du 24 janvier 2017 (en vigueur depuis le 1er avril 2017).",
+    "en_vigueur": "2017-04-01",
+    "mentions": [
+      {
+        "id": "identite",
+        "fr": "Nom, adresse et statut de l'entreprise, avec son numéro SIRET (le numéro officiel de l'entreprise)",
+        "en": "Company name, address, legal form and SIRET number (the company's official number)"
+      },
+      {
+        "id": "date",
+        "fr": "Date du devis et adresse de l'intervention",
+        "en": "Date of the quote and address of the job"
+      },
+      {
+        "id": "detail",
+        "fr": "Le détail : chaque travail et chaque pièce, avec son prix",
+        "en": "The detail: each task and each part, with its price"
+      },
+      {
+        "id": "deplacement",
+        "fr": "Frais de déplacement, s'il y en a",
+        "en": "Call-out (travel) charge, if any"
+      },
+      {
+        "id": "total",
+        "fr": "Le prix total, taxes comprises",
+        "en": "The total price, taxes included"
+      },
+      {
+        "id": "gratuit",
+        "fr": "Si le devis est gratuit ou payant (il doit indiquer si vous le payez)",
+        "en": "Whether the quote is free or charged (it must say whether you pay for it)"
+      },
+      {
+        "id": "validite",
+        "fr": "Jusqu'à quand le prix est valable (obligatoire ; en urgence, peu importe la date)",
+        "en": "Until when the price is valid (required; in an emergency, the date does not matter)"
+      }
+    ],
+    "plaintes_serrurerie_2019": 923,
+    "plaintes_plomberie_2019": 694,
+    "taux_anomalie_2023": 0.64,
+    "controles_2023": 548,
+    "paiement_delai_jours": 7,
+    "retractation_jours": 14
+  },
+  "sources": {
+    "arrete2017": {
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000033935539",
+      "label": {
+        "fr": "Arrêté du 24 janvier 2017 relatif à l'information du consommateur sur les prix des prestations de dépannage, de réparation et d'entretien (Légifrance)",
+        "en": "Order of 24 January 2017 on consumer price information for call-out, repair and maintenance work (Légifrance)"
+      },
+      "published": "2017-01-24",
+      "official": true
+    },
+    "dgccrfFiche": {
+      "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/plomberie-serrurerie-chauffage-choisir-le-bon-professionnel-pour-un-depannage-domicile",
+      "label": {
+        "fr": "DGCCRF — Plomberie, serrurerie, chauffage : choisir le bon professionnel pour un dépannage à domicile",
+        "en": "DGCCRF — Plumbing, locksmithing, heating: choosing the right professional for a home call-out"
+      },
+      "published": "2025-07-01",
+      "official": true
+    },
+    "dgccrfArnaques": {
+      "url": "https://www.economie.gouv.fr/dgccrf/depannage-domicile-gare-aux-arnaques",
+      "label": {
+        "fr": "DGCCRF — Dépannage à domicile : gare aux arnaques",
+        "en": "DGCCRF — Home call-outs: beware of scams"
+      },
+      "published": "2025-07-08",
+      "official": true
+    },
+    "dgccrfEnquete": {
+      "url": "https://www.economie.gouv.fr/dgccrf/secteur-du-depannage-domicile-64-des-entreprises-controlees-par-les-services-de-la-dgccrf",
+      "label": {
+        "fr": "DGCCRF — Secteur du dépannage à domicile : 64 % des entreprises contrôlées en anomalie",
+        "en": "DGCCRF — Home call-out sector: 64% of businesses checked had irregularities"
+      },
+      "official": true
+    },
+    "incDevis": {
+      "url": "https://www.inc-conso.fr/content/prestations-de-depannage-de-reparation-et-dentretien-une-meilleure-information-sur-les-prix",
+      "label": {
+        "fr": "INC — Prestations de dépannage, de réparation et d'entretien : une meilleure information sur les prix",
+        "en": "INC (French consumer institute) — Call-out, repair and maintenance: better price information"
+      },
+      "official": true
+    },
+    "inseePrix": {
+      "url": "https://www.insee.fr/fr/statistiques/7649921",
+      "label": {
+        "fr": "Insee Première n° 1959 — En 2022, les prix en région parisienne dépassent de 7 % ceux de la province",
+        "en": "Insee Première no. 1959 — In 2022, prices in the Paris region were 7% above the rest of France"
+      },
+      "published": "2023-07-11",
+      "official": true
+    },
+    "reparationsLocatives": {
+      "url": "https://www.deux-sevres.gouv.fr/contenu/telechargement/1839/13378/file/fiche_03.pdf",
+      "label": {
+        "fr": "Préfecture des Deux-Sèvres — Réparations locatives (décret n° 87-712 du 26 août 1987)",
+        "en": "Deux-Sèvres prefecture — Tenant repairs (decree 87-712 of 26 August 1987)"
+      },
+      "official": true
+    },
+    "signalConso": {
+      "url": "https://signal.conso.gouv.fr",
+      "label": {
+        "fr": "SignalConso — signaler un problème à la DGCCRF",
+        "en": "SignalConso — report a problem to the DGCCRF"
+      },
+      "official": true
+    },
+    "goodassur": {
+      "url": "https://goodassur.com/assurance-habitation/serrurier",
+      "label": {
+        "fr": "Goodassur — Tarif serrurier (moyennes constatées en novembre 2026)",
+        "en": "Goodassur — Locksmith prices (averages observed in November 2026)"
+      }
+    },
+    "obat": {
+      "url": "https://travaux.obat.fr/guides/prix-serrurier",
+      "label": {
+        "fr": "Obat — Quel est le prix d'un serrurier ? (mis à jour le 23 octobre 2024)",
+        "en": "Obat — What does a locksmith cost? (updated 23 October 2024)"
+      },
+      "published": "2024-10-23"
+    },
+    "habitatpresto": {
+      "url": "https://www.habitatpresto.com/mag/menuiserie/portail-portillon/prix-serrurier-tarif-intervention",
+      "label": {
+        "fr": "Habitatpresto — Prix d'un serrurier : tarifs par intervention, en journée et en urgence",
+        "en": "Habitatpresto — Locksmith prices by job, daytime and emergency"
+      }
+    },
+    "mesdepanneurs": {
+      "url": "https://www.mesdepanneurs.fr/blog/prix-serrurier",
+      "label": {
+        "fr": "MesDépanneurs — Prix serrurier (mis à jour le 30 décembre 2025)",
+        "en": "MesDépanneurs — Locksmith prices (updated 30 December 2025)"
+      },
+      "published": "2025-12-30"
+    },
+    "mesdepanneursSerrure": {
+      "url": "https://www.mesdepanneurs.fr/blog/prix-changement-serrure",
+      "label": {
+        "fr": "MesDépanneurs — Prix d'un changement de serrure (mis à jour le 3 mars 2026)",
+        "en": "MesDépanneurs — Cost of changing a lock (updated 3 March 2026)"
+      },
+      "published": "2026-03-03"
+    },
+    "groupama": {
+      "url": "https://www.groupama.fr/conseils/habitation/arnaque-serrurier-que-faire",
+      "label": {
+        "fr": "Groupama — Comment éviter de se faire arnaquer par un serrurier ?",
+        "en": "Groupama — How to avoid being overcharged by a locksmith"
+      }
+    },
+    "maif": {
+      "url": "https://www.maif.fr/habitation/guide-assurance-habitation/perte-de-cle",
+      "label": {
+        "fr": "MAIF — Perte de clé, serrure bloquée ou cassée : que couvre votre assurance habitation ?",
+        "en": "MAIF — Lost key, jammed or broken lock: what home insurance covers"
+      }
+    },
+    "matmut": {
+      "url": "https://www.matmut.fr/assurance/habitation/conseils/intervention-serrurier-prise-en-charge",
+      "label": {
+        "fr": "Matmut — Intervention d'un serrurier : quelle prise en charge ?",
+        "en": "Matmut — Locksmith call-out: what is covered?"
+      }
+    },
+    "mesdepanneursBlocage": {
+      "url": "https://mesdepanneurs.fr/blog/serrure-bloquee",
+      "label": {
+        "fr": "MesDépanneurs — Serrure bloquée et clé qui ne tourne pas (mis à jour le 30 décembre 2025)",
+        "en": "MesDépanneurs — Jammed lock and key that will not turn (updated 30 December 2025)"
+      },
+      "published": "2025-12-30"
+    }
+  },
+  "deblocage": {
+    "_note": "Seul prix publié trouvé pour un déblocage sans changer de pièce (recherche du 2026-11-23 : Goodassur, Obat, Habitatpresto n'en donnent pas). Prix moyen, déplacement non précisé. Non utilisé dans le calcul.",
+    "src": "mesdepanneursBlocage",
+    "min": 80,
+    "max": 150
+  }
+}

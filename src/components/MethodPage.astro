@@ -1,0 +1,101 @@
+---
+/** Méthode et sources (page de confiance, RECETTE §8.2) : prix publiés, médianes, seuil, majoration, zone, devis, tests, limites. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { formatMoney, formatPercent, formatDecimal, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const tag = fr ? 'fr-FR' : 'en-GB';
+const $ = (n: number) => formatMoney(n, 0, lang);
+const pc = (x: number) => formatPercent(x, 0, lang);
+const sup = M.supplementSoir();
+const $c = (n: number) => formatMoney(n, Number.isInteger(n) ? 0 : 2, lang);
+const st = M.etapesSeuil('claquee_simple', 'hors');
+const d = (iso: string) => displayDate(iso, tag);
+const title = fr ? 'Méthode : comment le prix d’un serrurier est estimé, sources' : 'Method: how the French locksmith price is estimated';
+const description = fr ? 'Méthode de notre calcul : prix publiés relevés, médianes, montant à refuser, supplément du soir, écart Insee de Paris et sa région, devis, tests et limites.' : 'How the estimator works: published prices collected, medians, amount to refuse, night surcharge, the Insee Paris-region factor, quote items, tests and limits.';
+const h1 = fr ? 'Méthode et sources' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+const cs = M.estimer('claquee_simple'), csn = M.estimer('claquee_simple', 'hors'), csi = M.estimer('claquee_simple', 'jour', 'idf');
+const rows = M.INTERVENTIONS.map((id) => ({ id, e: M.estimer(id), n: M.publies(id).length }));
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: fr ? 'Accueil' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  {fr ? (
+  <div class="prose prose-slate max-w-none">
+    <p>Il n’existe aucun barème officiel du prix d’un serrurier : les prix sont libres. Notre calcul ne prétend donc pas dire le prix, mais ce qui est courant au vu des prix que publient les guides spécialisés, et ce qui ne l’est plus. Toutes les valeurs viennent du fichier <code>src/data/params-2026.json</code>, relu le {d(P.retrieved_at)} ; aucune page ne tape un chiffre à la main.</p>
+    <h2>1. Les prix publiés</h2>
+    <p>Pour chaque intervention, nous relevons la fourchette de jour, toutes taxes comprises, que publie chaque guide de prix, avec le lien et la date du relevé : Goodassur, Obat, Habitatpresto et MesDépanneurs pour les ouvertures de porte, Goodassur et MesDépanneurs pour les serrures, Habitatpresto pour le cylindre. Ces guides n’ont pas la même méthode, certains publient des moyennes constatées, d’autres les prix de leur réseau. Nous les gardons tous plutôt que d’en choisir un.</p>
+    <h2>2. Le prix habituel : deux médianes</h2>
+    <p>Le bas de la fourchette est le milieu (la médiane) des prix bas publiés, le haut le milieu des prix hauts. Exemple pour une porte simple claquée : prix bas 55, 70, 90 et 130 euros, milieu 80 ; prix hauts 85, 90, 150 et 180 euros, milieu 120. Prix habituel : {$(cs.bas)} à {$(cs.haut)}. La médiane résiste aux extrêmes : une source isolée très haute ou très basse ne déplace pas le résultat. Quand une seule source existe, comme pour le cylindre, la fourchette est la sienne et le site le dit.</p>
+    <h2>3. « Refusez au-delà de » : une seule règle</h2>
+    <p><strong>Refusez au-delà du prix publié le plus haut, plus 10 %, avec le même supplément de soir et de Paris et sa région que le prix habituel.</strong> Pour l’exemple : 180 euros publiés au plus, plus 10 %, soit {$(cs.alerte)} de jour. Les 10 % sont une marge de tolérance que nous choisissons, pour qu’un prix honnête au sommet des prix publiés ne soit pas refusé ; le montant est arrondi aux 5 euros supérieurs. Il reste donc toujours au-dessus du prix habituel : un test le vérifie pour chaque intervention, de jour comme de nuit, en Île-de-France comme ailleurs. Ce n’est pas un plafond légal : un prix plus élevé peut être justifié par une porte ou une serrure particulière, mais il doit alors l’être par écrit.</p>
+    <h2>4. Soir, nuit, week-end et jours fériés</h2>
+    <p>Les guides (Groupama, Goodassur) annoncent un supplément le soir, la nuit et le week-end, très variable selon le professionnel. Nous l’ajoutons au prix habituel et au montant à refuser : environ +{$(sup)} le soir, la nuit et le week-end (déjà compté) pour une porte simple claquée. Exemple : {$(csn.bas)} à {$(csn.haut)}, refusez au-delà de {$(csn.alerte)}.</p>
+    <p data-etapes><strong>Le seuil du soir, étape par étape</strong> (porte simple claquée, hors Paris) : {$c(st.max)} (le prix le plus cher publié) + {$c(st.marge)} (marge de 10 %) = {$c(st.max + st.marge)} ; + {$c(st.soir)} (supplément du soir : {$c(st.max + st.marge)} × {formatDecimal(P.horaires.majoration_courante, 1, lang)}) = {$c(st.brut)} ; arrondi aux 5 euros supérieurs : {$c(st.seuil)}. Un test vérifie que ces étapes donnent bien le montant affiché par l’outil, pour chaque cas.</p>
+    <p data-deblocage>Serrure bloquée, débloquée sans rien changer : {$(P.deblocage.min)} à {$(P.deblocage.max)}, d’après un seul site de prix (MesDépanneurs). Avec une seule source, ce chiffre est indicatif ; l’outil l’affiche à côté du prix d’un barillet changé.</p>
+    <h2>5. L’Île-de-France</h2>
+    <p>L’Insee, l’institut officiel des statistiques (Insee Première n° 1959, juillet 2023), mesure en 2022 des prix à la consommation supérieurs de 7 % en région parisienne. Pour Paris et sa région, nous ajoutons donc ces 7 % au prix habituel comme au montant à refuser ; ailleurs, rien. Exemple : {$(csi.bas)} à {$(csi.haut)} de jour, refusez au-delà de {$(csi.alerte)}. Les moyennes par ville publiées par les guides, plus élevées pour Paris, sont montrées pour comparaison sur les pages des villes, sans entrer dans le calcul. Les autres grandes villes reçoivent le prix national : nous n’avons pas de mesure publique fiable de leur écart.</p>
+    <h2>6. Arrondi</h2>
+    <p>Les prix habituels sont arrondis aux {$(P.arrondi_eur)} les plus proches, pour ne pas suggérer une précision qui n’existe pas.</p>
+    <h2>7. Le devis</h2>
+    <p>Le contrôle de devis reprend les mentions qu’exige l’arrêté du 24 janvier 2017, en vigueur depuis le 1er avril 2017, telles que les résument la répression des fraudes (DGCCRF) et l’INC. Le paiement immédiat et l’absence de rétractation pour une urgence demandée à domicile viennent du Code de la consommation (articles L221-10 et L221-28).</p>
+    <h2>8. Les tests</h2>
+    <p>Les médianes ci-dessus, les montants à refuser (toujours au-dessus du prix habituel), le supplément, l’écart de Paris et sa région, l’arrondi et le verdict aux limites sont des tests (<code>src/lib/engine/prix.test.ts</code>) ; un test qui échoue bloque la publication.</p>
+    <h2>Ce que le site ne fait pas</h2>
+    <ul>
+      <li>Il ne donne pas un tarif : les prix sont libres, seul le devis engage le professionnel.</li>
+      <li>Il ne connaît pas votre porte : une porte haute sécurité, une serrure de marque ou un accès difficile sortent des fourchettes.</li>
+      <li>Il ne recommande aucun serrurier et ne transmet aucun contact.</li>
+    </ul>
+    <h2>Interventions couvertes</h2>
+    <ul>{rows.map((r) => <li>{P.interventions[r.id].label.fr} : {$(r.e.bas)} à {$(r.e.haut)}, refusez au-delà de {$(r.e.alerte)} ({r.n} source{r.n > 1 ? 's' : ''})</li>)}</ul>
+    <h2>Mises à jour</h2>
+    <p>Les prix sont relus au moins tous les six mois. Une erreur signalée à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> est vérifiée sur la source, corrigée et transformée en test. Voir la <a href={route('editorial', lang)}>charte éditoriale</a>.</p>
+    <h2>Toutes les sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.fr}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Prix relevés le <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <p>There is no official scale for locksmith prices in France: prices are free. The estimator therefore does not claim to give the price, but what is usual given the prices specialist guides publish, and what is not. Every value comes from <code>src/data/params-2026.json</code>, reread on {d(P.retrieved_at)}; no page types a figure by hand.</p>
+    <h2>1. Published prices</h2>
+    <p>For each job we record the daytime range including VAT that each price guide publishes, with the link and the date read: Goodassur, Obat, Habitatpresto and MesDépanneurs for door openings, Goodassur and MesDépanneurs for locks, Habitatpresto for the cylinder. The guides use different methods, some publishing observed averages, others their own network’s prices. We keep them all rather than pick one.</p>
+    <h2>2. The usual price: two medians</h2>
+    <p>The low end of the range is the median of the published low ends, the high end the median of the published high ends. Example for a standard slammed door: low ends 55, 70, 90 and 130 euros, median 80; high ends 85, 90, 150 and 180 euros, median 120. Usual price: {$(cs.bas)} to {$(cs.haut)}. A median resists extremes: one very high or very low source does not move the result. Where only one source exists, as for the cylinder, the range is that source’s and the site says so.</p>
+    <h2>3. “Refuse above”: one rule</h2>
+    <p><strong>Refuse above the highest published price plus 10%, with the same night and Paris-region uplift as the usual price.</strong> In the example: 180 euros published at most, plus 10%, so {$(cs.alerte)} by day. The 10% is a tolerance margin we choose, so that an honest price at the top of the published range is not refused; the amount is rounded up to the next 5 euros. It therefore always stays above the usual price: a test checks this for every job, by day and at night, in the Paris region and elsewhere. It is not a legal cap: a higher price may be justified by an unusual door or lock, but it must then be justified in writing.</p>
+    <h2>4. Evenings, nights, weekends and bank holidays</h2>
+    <p>Guides (Groupama, Goodassur) report an evening, night and weekend surcharge that varies widely by firm. We add it to the usual price and to the amount to refuse: about +{$(sup)} in the evening, at night and at weekends (already counted) for a standard slammed door. Example: {$(csn.bas)} to {$(csn.haut)}, refuse above {$(csn.alerte)}.</p>
+    <p data-etapes><strong>The evening threshold, step by step</strong> (standard slammed door, outside Paris): {$c(st.max)} (the dearest published price) + {$c(st.marge)} (10% margin) = {$c(st.max + st.marge)}; + {$c(st.soir)} (evening surcharge: {$c(st.max + st.marge)} × {formatDecimal(P.horaires.majoration_courante, 1, lang)}) = {$c(st.brut)}; rounded up to the next 5 euros: {$c(st.seuil)}. A test checks that these steps give the amount the tool shows, in every case.</p>
+    <p data-deblocage>Jammed lock freed without replacing anything: {$(P.deblocage.min)} to {$(P.deblocage.max)}, from a single price site (MesDépanneurs). With one source, the figure is indicative; the tool shows it next to the price of a replaced barrel.</p>
+    <h2>5. The Paris region</h2>
+    <p>Insee (Insee Première no. 1959, July 2023) measured consumer prices 7% higher in the Paris region in 2022. Towns in Île-de-France get that factor of {formatDecimal(P.zones.idf, 2, lang)}, on the usual price and on the amount to refuse; the rest 1. Example: {$(csi.bas)} to {$(csi.haut)} by day, refuse above {$(csi.alerte)}. City averages published by the guides, higher for Paris, are shown for comparison on the city pages and do not enter the calculation. Other large cities get the national price: we have no reliable public measure of their gap.</p>
+    <h2>6. Rounding</h2>
+    <p>Usual prices are rounded to the nearest {$(P.arrondi_eur)}, so as not to suggest a precision that does not exist.</p>
+    <h2>7. The quote</h2>
+    <p>The quote checker lists the items required by the order of 24 January 2017, in force since 1 April 2017, as summed up by the DGCCRF and the INC. Immediate payment and the lack of a cooling-off period for urgent work requested at home come from the Consumer Code (articles L221-10 and L221-28).</p>
+    <h2>8. Tests</h2>
+    <p>The medians above, the amounts to refuse (always above the usual price), the surcharge, the factor, the rounding and the verdict at each boundary are tests (<code>src/lib/engine/prix.test.ts</code>); a failing test blocks publication.</p>
+    <h2>What the site does not do</h2>
+    <ul>
+      <li>It gives no rate: prices are free, and only the quote binds the locksmith.</li>
+      <li>It does not know your door: a high-security door, a branded lock or difficult access fall outside the ranges.</li>
+      <li>It recommends no locksmith and passes on no contact details.</li>
+    </ul>
+    <h2>Jobs covered</h2>
+    <ul>{rows.map((r) => <li>{P.interventions[r.id].label.en}: {$(r.e.bas)} to {$(r.e.haut)}, refuse above {$(r.e.alerte)} ({r.n} source{r.n > 1 ? 's' : ''})</li>)}</ul>
+    <h2>Updates</h2>
+    <p>Prices are reread at least every six months. An error reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> is checked against the source, fixed and turned into a test. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a></li>)}</ul>
+    <p class="text-sm text-navy-700">Prices read on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+  )}
+</PageLayout>

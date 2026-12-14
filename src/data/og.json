@@ -1,0 +1,20 @@
+{
+ "accent": "#8A4B0F",
+ "symbol": "PS",
+ "variants": [
+  {
+   "file": "og-fr.png",
+   "title": "Prix d'un serrurier 2026\nle juste prix avant d'appeler",
+   "subtitle": "Ouverture de porte · Serrure · Nuit et week-end · 12 villes",
+   "badge": "Prix publiés, datés et sourcés · Devis vérifié",
+   "brand": "Prix Serrurier"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Locksmith prices in France 2026\nthe fair price before you call",
+   "subtitle": "Door opening · Lock change · Night and weekend · 12 cities",
+   "badge": "Published prices, dated and sourced",
+   "brand": "Prix Serrurier"
+  }
+ ]
+}
