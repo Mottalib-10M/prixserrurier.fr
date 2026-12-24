@@ -1,0 +1,6 @@
+[
+  {"page": "/fr/", "chiffre": "Fourchettes MesDépanneurs (3 pages, « mis à jour le 30 décembre 2025 » : mise à jour annuelle probable fin décembre ; relu le 2026-12-24 : toujours « Mis à jour le 30/12/2025 »)", "source": "MesDépanneurs, pages citées dans src/data/params-2026.json", "relireLe": "2027-01-10"},
+  {"page": "/fr/", "chiffre": "Fourchettes Goodassur (« moyennes constatées en novembre 2026 ») et Habitatpresto (relevé du 2026-11-23) ; Obat date du 23 octobre 2024 : le garder seulement s'il a été mis à jour", "source": "Goodassur, Habitatpresto, Obat, pages citées dans src/data/params-2026.json", "relireLe": "2027-03-01"},
+  {"page": "/fr/arnaque-serrurier-recours/", "chiffre": "DGCCRF : 548 professionnels contrôlés en 2023, 64 % en anomalie (relu le 2026-12-24 : exact) ; 923 et 694 plaintes de l'enquête 2019 (non retrouvés sur les trois pages lues le 2026-12-24, à relire)", "source": "https://www.economie.gouv.fr/dgccrf/depannage-domicile-gare-aux-arnaques", "relireLe": "2027-03-01"},
+  {"page": "/fr/", "chiffre": "Fin de validité des fourchettes 2026 (valid_to) : nouveau relevé, puis page « prix serrurier 2027 » en ajout", "source": "src/data/params-2026.json", "relireLe": "2027-05-31"}
+]
